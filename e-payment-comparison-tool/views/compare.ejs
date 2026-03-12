@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compare Payment Methods — PayCompare</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <%- include('partials/header') %>
+
+    <!-- Compare Hero -->
+    <section class="page-hero">
+        <div class="container">
+            <h1><i class="fas fa-balance-scale"></i> Compare Payment Methods</h1>
+            <p>Select 2 or more payment methods to compare them side-by-side with interactive charts</p>
+        </div>
+    </section>
+
+    <!-- Selection Panel -->
+    <section class="section">
+        <div class="container">
+            <div class="selection-panel">
+                <h3><i class="fas fa-hand-pointer"></i> Select Payment Methods to Compare</h3>
+                <div class="checkbox-group">
+                    <% paymentMethods.forEach(function(method) { %>
+                        <label class="checkbox-card" style="--cb-color: <%= method.color %>">
+                            <input type="checkbox" name="payment-method" value="<%= method.id %>" class="method-checkbox">
+                            <div class="checkbox-card-inner">
+                                <i class="<%= method.icon %>" style="color: <%= method.color %>"></i>
+                                <span><%= method.name %></span>
+                            </div>
+                        </label>
+                    <% }) %>
+                </div>
+                <button class="btn btn-primary" id="compare-button">
+                    <i class="fas fa-chart-bar"></i> Compare Selected
+                </button>
+                <button class="btn btn-outline" id="select-all-btn">
+                    <i class="fas fa-check-double"></i> Select All
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison Results -->
+    <section class="section section-alt" id="results-section" style="display: none;">
+        <div class="container">
+            <!-- Side-by-side Comparison Table -->
+            <div class="section-header">
+                <h2><i class="fas fa-table"></i> Side-by-Side Comparison</h2>
+            </div>
+            <div class="table-responsive">
+                <table class="comparison-table" id="comparison-table">
+                    <thead id="comparison-thead"></thead>
+                    <tbody id="comparison-tbody"></tbody>
+                </table>
+            </div>
+
+            <!-- Charts Section -->
+            <div class="charts-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-chart-pie"></i> Visual Comparison</h2>
+                </div>
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <h3><i class="fas fa-chart-bar"></i> Transaction Fees (%)</h3>
+                        <div class="chart-container">
+                            <canvas id="feesChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-card">
+                        <h3><i class="fas fa-chart-radar"></i> Overall Rating Radar</h3>
+                        <div class="chart-container">
+                            <canvas id="radarChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-card">
+                        <h3><i class="fas fa-chart-pie"></i> Market Share</h3>
+                        <div class="chart-container">
+                            <canvas id="marketShareChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-card">
+                        <h3><i class="fas fa-chart-bar"></i> Ease of Use & Merchant Acceptance</h3>
+                        <div class="chart-container">
+                            <canvas id="easeChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pros and Cons -->
+            <div class="section-header">
+                <h2><i class="fas fa-list-alt"></i> Pros & Cons</h2>
+            </div>
+            <div class="pros-cons-grid" id="pros-cons-grid"></div>
+
+            <!-- Recommendation -->
+            <div class="recommendation-box" id="recommendation-box"></div>
+        </div>
+    </section>
+
+    <%- include('partials/footer') %>
+
+    <!-- Pass data to frontend JS -->
+    <script>
+        window.__paymentMethods__ = <%- JSON.stringify(paymentMethods) %>;
+    </script>
+    <script src="/js/main.js"></script>
+    <script src="/js/charts.js"></script>
+    <script src="/js/comparison.js"></script>
+</body>
+</html>

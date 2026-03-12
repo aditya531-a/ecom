@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PayCompare — E-Payment Comparison Tool</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <%- include('partials/header') %>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Compare E-Payment Methods <span class="highlight">Instantly</span></h1>
+                <p class="hero-subtitle">Analyze UPI, Net Banking, Credit Cards, Debit Cards & Digital Wallets side-by-side. Compare fees, speed, security, and more.</p>
+                <div class="hero-actions">
+                    <a href="/compare" class="btn btn-primary"><i class="fas fa-balance-scale"></i> Start Comparing</a>
+                    <a href="#payment-methods" class="btn btn-outline"><i class="fas fa-th-large"></i> Explore Methods</a>
+                </div>
+            </div>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <span class="hero-stat-number">5</span>
+                    <span class="hero-stat-label">Payment Methods</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="hero-stat-number">10+</span>
+                    <span class="hero-stat-label">Comparison Metrics</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="hero-stat-number">3</span>
+                    <span class="hero-stat-label">Chart Types</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Payment Methods Grid -->
+    <section class="section" id="payment-methods">
+        <div class="container">
+            <div class="section-header">
+                <h2>Payment Methods</h2>
+                <p>Explore each payment method and understand their strengths</p>
+            </div>
+            <div class="cards-grid">
+                <% paymentMethods.forEach(function(method) { %>
+                    <%- include('partials/paymentCard', { method: method }) %>
+                <% }) %>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Comparison Table -->
+    <section class="section section-alt" id="quick-compare">
+        <div class="container">
+            <div class="section-header">
+                <h2>Quick Comparison</h2>
+                <p>At-a-glance overview of all payment methods</p>
+            </div>
+            <div class="table-responsive">
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <% paymentMethods.forEach(function(method) { %>
+                                <th>
+                                    <i class="<%= method.icon %>" style="color: <%= method.color %>"></i>
+                                    <%= method.name %>
+                                </th>
+                            <% }) %>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong><i class="fas fa-rupee-sign"></i> Fees</strong></td>
+                            <% paymentMethods.forEach(function(method) { %>
+                                <td><%= method.fees %></td>
+                            <% }) %>
+                        </tr>
+                        <tr>
+                            <td><strong><i class="fas fa-bolt"></i> Speed</strong></td>
+                            <% paymentMethods.forEach(function(method) { %>
+                                <td><%= method.transactionSpeed %></td>
+                            <% }) %>
+                        </tr>
+                        <tr>
+                            <td><strong><i class="fas fa-clock"></i> Availability</strong></td>
+                            <% paymentMethods.forEach(function(method) { %>
+                                <td><%= method.availability %></td>
+                            <% }) %>
+                        </tr>
+                        <tr>
+                            <td><strong><i class="fas fa-shield-alt"></i> Security</strong></td>
+                            <% paymentMethods.forEach(function(method) { %>
+                                <td><%= method.securityLevel %></td>
+                            <% }) %>
+                        </tr>
+                        <tr>
+                            <td><strong><i class="fas fa-wallet"></i> Daily Limit</strong></td>
+                            <% paymentMethods.forEach(function(method) { %>
+                                <td><%= method.dailyLimit %></td>
+                            <% }) %>
+                        </tr>
+                        <tr>
+                            <td><strong><i class="fas fa-key"></i> Auth</strong></td>
+                            <% paymentMethods.forEach(function(method) { %>
+                                <td><%= method.authMethod %></td>
+                            <% }) %>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="text-center" style="margin-top: 2rem;">
+                <a href="/compare" class="btn btn-primary"><i class="fas fa-chart-bar"></i> See Detailed Charts & Comparison</a>
+            </div>
+        </div>
+    </section>
+
+    <%- include('partials/footer') %>
+
+    <script src="/js/main.js"></script>
+</body>
+</html>

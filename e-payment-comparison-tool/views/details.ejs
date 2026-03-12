@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= paymentMethod.name %> — PayCompare</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <%- include('partials/header') %>
+
+    <!-- Detail Hero -->
+    <section class="page-hero" style="background: linear-gradient(135deg, <%= paymentMethod.color %>22, <%= paymentMethod.color %>44);">
+        <div class="container">
+            <div class="detail-hero-inner">
+                <div class="detail-icon" style="background: <%= paymentMethod.color %>">
+                    <i class="<%= paymentMethod.icon %> fa-3x"></i>
+                </div>
+                <div>
+                    <h1><%= paymentMethod.name %></h1>
+                    <p><%= paymentMethod.description %></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Details Content -->
+    <section class="section">
+        <div class="container">
+            <div class="detail-grid">
+                <!-- Key Metrics -->
+                <div class="detail-main">
+                    <div class="detail-metrics">
+                        <div class="metric-card">
+                            <div class="metric-icon" style="color: <%= paymentMethod.color %>"><i class="fas fa-rupee-sign"></i></div>
+                            <div class="metric-info">
+                                <span class="metric-label">Transaction Fees</span>
+                                <span class="metric-value"><%= paymentMethod.fees %></span>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon" style="color: <%= paymentMethod.color %>"><i class="fas fa-bolt"></i></div>
+                            <div class="metric-info">
+                                <span class="metric-label">Transaction Speed</span>
+                                <span class="metric-value"><%= paymentMethod.transactionSpeed %></span>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon" style="color: <%= paymentMethod.color %>"><i class="fas fa-clock"></i></div>
+                            <div class="metric-info">
+                                <span class="metric-label">Availability</span>
+                                <span class="metric-value"><%= paymentMethod.availability %></span>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon" style="color: <%= paymentMethod.color %>"><i class="fas fa-shield-alt"></i></div>
+                            <div class="metric-info">
+                                <span class="metric-label">Security Level</span>
+                                <span class="metric-value"><%= paymentMethod.securityLevel %></span>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon" style="color: <%= paymentMethod.color %>"><i class="fas fa-wallet"></i></div>
+                            <div class="metric-info">
+                                <span class="metric-label">Daily Limit</span>
+                                <span class="metric-value"><%= paymentMethod.dailyLimit %></span>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon" style="color: <%= paymentMethod.color %>"><i class="fas fa-key"></i></div>
+                            <div class="metric-info">
+                                <span class="metric-label">Authentication</span>
+                                <span class="metric-value"><%= paymentMethod.authMethod %></span>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon" style="color: <%= paymentMethod.color %>"><i class="fas fa-gift"></i></div>
+                            <div class="metric-info">
+                                <span class="metric-label">Cashback Offers</span>
+                                <span class="metric-value"><%= paymentMethod.cashbackOffers %></span>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon" style="color: <%= paymentMethod.color %>"><i class="fas fa-undo"></i></div>
+                            <div class="metric-info">
+                                <span class="metric-label">Refund Time</span>
+                                <span class="metric-value"><%= paymentMethod.refundTime %></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Scores Chart -->
+                    <div class="chart-card" style="margin-top: 2rem;">
+                        <h3><i class="fas fa-chart-radar"></i> Performance Scores</h3>
+                        <div class="chart-container">
+                            <canvas id="detailRadarChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sidebar -->
+                <div class="detail-sidebar">
+                    <!-- Providers -->
+                    <div class="sidebar-card">
+                        <h3><i class="fas fa-building"></i> Providers</h3>
+                        <div class="provider-tags">
+                            <% paymentMethod.providers.forEach(function(p) { %>
+                                <span class="tag" style="border-color: <%= paymentMethod.color %>; color: <%= paymentMethod.color %>"><%= p %></span>
+                            <% }) %>
+                        </div>
+                    </div>
+
+                    <!-- Pros -->
+                    <div class="sidebar-card">
+                        <h3 class="text-success"><i class="fas fa-thumbs-up"></i> Pros</h3>
+                        <ul class="pros-list">
+                            <% paymentMethod.pros.forEach(function(pro) { %>
+                                <li><i class="fas fa-check-circle text-success"></i> <%= pro %></li>
+                            <% }) %>
+                        </ul>
+                    </div>
+
+                    <!-- Cons -->
+                    <div class="sidebar-card">
+                        <h3 class="text-danger"><i class="fas fa-thumbs-down"></i> Cons</h3>
+                        <ul class="cons-list">
+                            <% paymentMethod.cons.forEach(function(con) { %>
+                                <li><i class="fas fa-times-circle text-danger"></i> <%= con %></li>
+                            <% }) %>
+                        </ul>
+                    </div>
+
+                    <!-- Rating Summary -->
+                    <div class="sidebar-card">
+                        <h3><i class="fas fa-star"></i> Ratings (out of 10)</h3>
+                        <div class="rating-bars">
+                            <div class="rating-row">
+                                <span>Speed</span>
+                                <div class="rating-bar"><div class="rating-fill" style="width: <%= paymentMethod.speedNumeric * 10 %>%; background: <%= paymentMethod.color %>"></div></div>
+                                <span><%= paymentMethod.speedNumeric %>/10</span>
+                            </div>
+                            <div class="rating-row">
+                                <span>Security</span>
+                                <div class="rating-bar"><div class="rating-fill" style="width: <%= paymentMethod.securityNumeric * 10 %>%; background: <%= paymentMethod.color %>"></div></div>
+                                <span><%= paymentMethod.securityNumeric %>/10</span>
+                            </div>
+                            <div class="rating-row">
+                                <span>Ease of Use</span>
+                                <div class="rating-bar"><div class="rating-fill" style="width: <%= paymentMethod.easeOfUse * 10 %>%; background: <%= paymentMethod.color %>"></div></div>
+                                <span><%= paymentMethod.easeOfUse %>/10</span>
+                            </div>
+                            <div class="rating-row">
+                                <span>Acceptance</span>
+                                <div class="rating-bar"><div class="rating-fill" style="width: <%= paymentMethod.merchantAcceptance * 10 %>%; background: <%= paymentMethod.color %>"></div></div>
+                                <span><%= paymentMethod.merchantAcceptance %>/10</span>
+                            </div>
+                            <div class="rating-row">
+                                <span>Availability</span>
+                                <div class="rating-bar"><div class="rating-fill" style="width: <%= paymentMethod.availabilityNumeric * 10 %>%; background: <%= paymentMethod.color %>"></div></div>
+                                <span><%= paymentMethod.availabilityNumeric %>/10</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="detail-actions">
+                <a href="/compare" class="btn btn-primary"><i class="fas fa-balance-scale"></i> Compare with Others</a>
+                <a href="/" class="btn btn-outline"><i class="fas fa-arrow-left"></i> Back to Home</a>
+            </div>
+        </div>
+    </section>
+
+    <%- include('partials/footer') %>
+
+    <script>
+        window.__paymentMethod__ = <%- JSON.stringify(paymentMethod) %>;
+    </script>
+    <script src="/js/main.js"></script>
+    <script src="/js/charts.js"></script>
+</body>
+</html>

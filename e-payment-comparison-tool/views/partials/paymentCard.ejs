@@ -1,0 +1,28 @@
+<div class="payment-card" style="--card-accent: <%= method.color %>">
+    <div class="card-icon" style="background: <%= method.color %>">
+        <i class="<%= method.icon %>"></i>
+    </div>
+    <h3 class="card-title"><%= method.name %></h3>
+    <p class="card-desc"><%= method.description.substring(0, 100) %>...</p>
+    <div class="card-stats">
+        <div class="stat">
+            <span class="stat-label"><i class="fas fa-rupee-sign"></i> Fees</span>
+            <span class="stat-value"><%= method.fees %></span>
+        </div>
+        <div class="stat">
+            <span class="stat-label"><i class="fas fa-bolt"></i> Speed</span>
+            <span class="stat-value"><%= method.transactionSpeed %></span>
+        </div>
+        <div class="stat">
+            <span class="stat-label"><i class="fas fa-clock"></i> Availability</span>
+            <span class="stat-value"><%= method.availability %></span>
+        </div>
+        <div class="stat">
+            <span class="stat-label"><i class="fas fa-shield-alt"></i> Security</span>
+            <span class="stat-value"><%= method.securityLevel %></span>
+        </div>
+    </div>
+    <a href="/details/<%= method.id %>" class="card-btn" style="background: <%= method.color %>">
+        View Details <i class="fas fa-arrow-right"></i>
+    </a>
+</div>
